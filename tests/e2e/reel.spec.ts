@@ -46,7 +46,8 @@ const probe = (path: string) =>
   ])
     .toString()
     .trim()
-    .split(/[\n,]/);
+    .split(/[\n,]/)
+    .filter(Boolean); // some versions of ffprobe add empty fields
 
 test("import three screenshots and export a video", async ({ page }, info) => {
   await page.getByRole("button", { name: /Quick teaser/ }).click();
