@@ -2,7 +2,7 @@ version: 2
 updates:
   - package-ecosystem: npm
     directory: /
-    schedule: { interval: monthly }
+    schedule: { interval: weekly }
     ignore:
       # typescript-eslint supports TypeScript below 6.1 only. Remove when it supports newer versions.
       - dependency-name: "typescript"
@@ -11,4 +11,6 @@ updates:
       npm: { patterns: ["*"] }
   - package-ecosystem: github-actions
     directory: /
-    schedule: { interval: monthly }
+    schedule: { interval: weekly }
+    groups:
+      actions: { patterns: ["*"] }

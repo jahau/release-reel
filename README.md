@@ -1,6 +1,7 @@
 # Release Reel
 
 [![CI](https://github.com/jahau/release-reel/actions/workflows/ci.yml/badge.svg)](https://github.com/jahau/release-reel/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/jahau/release-reel)](https://github.com/jahau/release-reel/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Make a short video for a software release or a GitHub project from your screenshots. You arrange
