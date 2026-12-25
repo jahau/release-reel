@@ -3,6 +3,13 @@
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- "Cancel export" works at once, also while the browser is still drawing a frame or the export is
+  starting. Before, the dialog could stay on "0 % of frames drawn" for seconds.
+
 ## [0.1.0] - 2026-12-25
 
 First version.
