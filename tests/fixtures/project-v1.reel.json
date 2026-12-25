@@ -1,0 +1,79 @@
+{
+  "format": "release-reel-project",
+  "version": 1,
+  "name": "Version 1 fixture",
+  "aspect": "16:9",
+  "brand": {
+    "background": "#101418",
+    "surface": "#1d242b",
+    "text": "#f4f6f8",
+    "accent": "#ffb454"
+  },
+  "assets": [
+    {
+      "id": "shot",
+      "name": "shot.png",
+      "type": "image/png",
+      "width": 16,
+      "height": 10,
+      "data": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAKCAIAAAAy3EnLAAAAFElEQVR4nGPQiFpAEmIY1TA0NQAAN021QQeo79EAAAAASUVORK5CYII="
+    }
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "duration": 3,
+      "transition": {
+        "type": "fade",
+        "duration": 0.6
+      },
+      "eyebrow": "Small",
+      "heading": "Title",
+      "text": "Text",
+      "id": "c11e0010-d48e-48ae-976e-b93514b7dd94"
+    },
+    {
+      "type": "screenshot",
+      "duration": 4,
+      "transition": {
+        "type": "slide",
+        "duration": 0.6
+      },
+      "assetId": "shot",
+      "caption": "Kuvateksti ääkkösillä",
+      "captionPosition": "top",
+      "frame": "plain",
+      "motion": "pan",
+      "id": "dde4fb60-03de-40f1-a13e-f7b2c86b334c"
+    },
+    {
+      "type": "features",
+      "duration": 4.5,
+      "transition": {
+        "type": "fade",
+        "duration": 0.6
+      },
+      "heading": "What's new",
+      "cards": [
+        {
+          "id": "5a7d11be-3694-4c72-a77c-5284646dc984",
+          "title": "First feature",
+          "text": "Say what it does in one line."
+        }
+      ],
+      "id": "cf57882b-b5f5-47d0-981f-c9bf872e809a"
+    },
+    {
+      "type": "outro",
+      "duration": 3,
+      "transition": {
+        "type": "zoom",
+        "duration": 0.4
+      },
+      "heading": "Try it today",
+      "command": "run me",
+      "link": "example.org",
+      "id": "98ff1c7e-011d-4a3d-ba6a-78719d709b02"
+    }
+  ]
+}
