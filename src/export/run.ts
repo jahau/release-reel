@@ -58,6 +58,16 @@ export function exportProblem(project: Project, format: ExportFormat): string | 
   return null;
 }
 
+/** Wait for `work`, but stop waiting at once when the export is cancelled. */
+function unlessAborted<T>(work: Promise<T>, signal: AbortSignal): Promise<T> {
+  return new Promise((resolve, reject) => {
+    const abort = () => reject(signal.reason as Error);
+    if (signal.aborted) abort();
+    signal.addEventListener("abort", abort, { once: true });
+    void work.then(resolve, reject).finally(() => signal.removeEventListener("abort", abort));
+  });
+}
+
 /** Draw every frame, send it to the local server and return the finished file. */
 export async function exportReel(
   project: Project,
@@ -80,22 +90,28 @@ export async function exportReel(
       ),
     );
   };
-  const created = await call("/api/exports", {
+  signal.throwIfAborted();
+  // End the export at once instead of after the server's idle time, also when the tab closes.
+  const end = (id: string) => call(`/api/exports/${id}`, { method: "DELETE", keepalive: true }).catch(() => undefined);
+
+  const creating = call("/api/exports", {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ format, width, height, fps: quality.fps, frames }),
-  }); // not cancelled midway: the id is needed to end the export on the server
-  const { id } = (await created.json()) as { id: string };
+  }).then((created) => created.json() as Promise<{ id: string }>);
+  const { id } = await unlessAborted(creating, signal).catch((error: unknown) => {
+    // The request itself is not cancelled: the id is needed to end the export on the server.
+    void creating.then((late) => end(late.id)).catch(() => undefined);
+    throw error;
+  });
   const url = `/api/exports/${id}`;
-  // End the export at once instead of after the server's idle time, also when the tab closes.
-  const end = () => call(url, { method: "DELETE", keepalive: true }).catch(() => undefined);
-  const leave = () => void end();
+  const leave = () => void end(id);
   window.addEventListener("pagehide", leave);
   try {
-    signal.throwIfAborted();
     let next = draw(0);
+    next.catch(() => undefined);
     for (let n = 0; n < frames; n++) {
-      const frame = await next;
+      const frame = await unlessAborted(next, signal); // a busy browser can take seconds
       // Draw the following frame while this one is being sent.
       const upload = call(`${url}/frames`, { method: "POST", body: frame, signal });
       if (n + 1 < frames) {
@@ -108,7 +124,7 @@ export async function exportReel(
     await call(`${url}/finish`, { method: "POST", signal });
     return await (await call(`${url}/file`, { method: "GET", signal })).blob();
   } catch (error) {
-    await end();
+    void end(id);
     throw error;
   } finally {
     window.removeEventListener("pagehide", leave);

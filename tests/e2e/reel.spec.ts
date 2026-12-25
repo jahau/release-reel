@@ -84,8 +84,10 @@ test("cancel an export", async ({ page }) => {
   await page.getByRole("button", { name: "Export", exact: true }).click();
   await page.getByRole("button", { name: "Start export" }).click();
   await expect(page.getByText(/% of frames drawn/)).toBeVisible();
+  const ended = page.waitForResponse((r) => r.request().method() === "DELETE");
   await page.getByRole("button", { name: "Cancel export" }).click();
   await expect(page.getByRole("button", { name: "Start export" })).toBeEnabled();
+  expect((await ended).status()).toBe(200); // the server ends the export too
 });
 
 test("closing the tab ends the export", async ({ page, context }) => {
